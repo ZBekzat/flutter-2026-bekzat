@@ -92,7 +92,7 @@ class _CartItem extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w700)),
                 Text(book.author, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 5),
-                Text('\$${book.price.toStringAsFixed(2)} each'),
+                Text('${book.price.toStringAsFixed(0)} ₸ за шт.'),
               ])),
           Column(children: [
             IconButton.filledTonal(
@@ -169,7 +169,7 @@ class _CartTotalState extends State<_CartTotal> {
                 Row(children: [
                   child,
                   const Spacer(),
-                  Text('\$${cart.total.toStringAsFixed(2)}',
+                  Text('${cart.total.toStringAsFixed(0)} ₸',
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge

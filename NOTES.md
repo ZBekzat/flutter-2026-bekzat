@@ -35,6 +35,16 @@ The Books action shows `Added` only when `Cart.add` succeeds; a duplicate add re
 - **Expanded/collapsed total:** local `_CartTotal` state; this is presentation state for one small section.
 - **Theme mode:** app-level state above `MaterialApp` or an app settings model provided above it; the selected mode affects the whole app. This assignment uses a single light orange Material 3 theme.
 
+
 ## Verification log
 
-Formatting, dependency resolution, static analysis, model tests, and widget flow tests have been run. `flutter analyze` reported no issues. The app launched on Chrome and connected to the Flutter debug service. Windows desktop launch was unavailable because the Visual Studio C++ toolchain is not installed. No screenshots are fabricated; capture them from the running app using the manual steps in the final report.
+- `dart format .` completed successfully.
+- `flutter pub get` completed successfully.
+- `flutter analyze` reported: No issues found!
+- `flutter test` passed all 3 tests.
+- The application launched successfully in Chrome.
+- The original six books and their prices in tenge are displayed correctly.
+- `screenshot_books.png` shows two distinct books added and the badge displaying 2.
+- `screenshot_cart.png` shows the first book with quantity 2, the second book with quantity 1, and the correct total of 11,500 ₸.
+- Windows desktop launch was unavailable because the Visual Studio C++ toolchain is not installed.
+- Manual DevTools rebuild comparison remains incomplete. The recorded rebuild observations come from Flutter widget test debugPrint output, not DevTools frame measurements.

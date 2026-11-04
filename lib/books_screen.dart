@@ -145,7 +145,7 @@ class _BookCard extends StatelessWidget {
                           .bodyMedium
                           ?.copyWith(color: Colors.black54)),
                   const SizedBox(height: 8),
-                  Text('\$${book.price.toStringAsFixed(2)}',
+                  Text('${book.price.toStringAsFixed(0)} ₸',
                       style: Theme.of(context)
                           .textTheme
                           .titleSmall

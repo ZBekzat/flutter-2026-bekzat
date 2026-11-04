@@ -42,20 +42,20 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final creativeAct = find.byTooltip('Add The Creative Act');
-    await tester.ensureVisible(creativeAct);
-    await tester.tap(creativeAct);
+    final firstBook = find.byTooltip('Add Widgets All the Way Down');
+    await tester.ensureVisible(firstBook);
+    await tester.tap(firstBook);
     await tester.pump();
     expect(find.text('Added'), findsOneWidget);
 
-    await tester.tap(creativeAct);
+    await tester.tap(firstBook);
     await tester.pump();
     expect(find.text('1'),
         findsOneWidget); // A repeated add stays one distinct book.
 
-    final atomicHabits = find.byTooltip('Add Atomic Habits');
-    await tester.ensureVisible(atomicHabits);
-    await tester.tap(atomicHabits);
+    final secondBook = find.byTooltip('Add Null Safety for Humans');
+    await tester.ensureVisible(secondBook);
+    await tester.tap(secondBook);
     await tester.pumpAndSettle();
     expect(find.text('2'), findsOneWidget);
 
@@ -63,19 +63,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Increase quantity').first);
     await tester.pumpAndSettle();
-    expect(find.text('\$53.00'), findsOneWidget);
+    expect(find.text('11500 ₸'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Remove book').last);
     await tester.pumpAndSettle();
-    expect(find.text('Atomic Habits'), findsNothing);
-    expect(find.text('\$37.00'), findsOneWidget);
+    expect(find.text('Null Safety for Humans'), findsNothing);
+    expect(find.text('8400 ₸'), findsOneWidget);
 
     await tester.tap(find.text('Clear'));
     await tester.pumpAndSettle();
     expect(find.text('Clear your bag?'), findsOneWidget);
     await tester.tap(find.text('Keep books'));
     await tester.pumpAndSettle();
-    expect(find.text('The Creative Act'), findsOneWidget);
+    expect(find.text('Widgets All the Way Down'), findsOneWidget);
 
     await tester.tap(find.text('Clear'));
     await tester.pumpAndSettle();
@@ -90,9 +90,9 @@ void main() {
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         0);
     expect(find.byType(TextField), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'ikigai');
+    await tester.enterText(find.byType(TextField), 'widgets');
     await tester.pumpAndSettle();
-    expect(find.text('Ikigai'), findsOneWidget);
-    expect(find.text('Atomic Habits'), findsNothing);
+    expect(find.text('Widgets All the Way Down'), findsOneWidget);
+    expect(find.text('Null Safety for Humans'), findsNothing);
   });
 }
