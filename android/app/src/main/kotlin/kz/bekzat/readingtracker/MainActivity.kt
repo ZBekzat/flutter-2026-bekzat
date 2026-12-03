@@ -1,4 +1,4 @@
-package com.example.hello
+package kz.bekzat.readingtracker
 
 import io.flutter.embedding.android.FlutterActivity
 

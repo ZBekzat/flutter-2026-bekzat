@@ -1,0 +1,6 @@
+{
+  "ENV": "prod",
+  "API_HOST": "openlibrary.org",
+  "COLLECTION_HOST": "<project-id>.mockapi.io",
+  "USE_FAKES": "false"
+}

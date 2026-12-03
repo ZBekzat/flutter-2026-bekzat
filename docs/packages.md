@@ -1,0 +1,16 @@
+# Direct package notes
+
+Versions below are the exact resolved versions in the committed `pubspec.lock` (checked 3 December 2026). Publisher and platform details link to each package's pub.dev listing, which is the place to check newer releases and platform changes. Publisher names are not inferred from package names.
+
+- [`cupertino_icons`](https://pub.dev/packages/cupertino_icons): resolved `1.0.9`, published by `flutter.dev`; it supplies Cupertino icon assets on Android, iOS, Linux, macOS, web and Windows.
+- [`provider`](https://pub.dev/packages/provider): resolved `6.1.5+1`, published by `dash-overflow.net`; it exposes inherited dependencies and ChangeNotifier state on Flutter platforms, with Flutter and `nested` as important dependencies.
+- [`http`](https://pub.dev/packages/http): resolved `1.6.0`, published by `dart.dev`; it provides multi-platform HTTP clients on Android, iOS, Linux, macOS, web and Windows, and `MockClient` supports offline tests.
+- [`shared_preferences`](https://pub.dev/packages/shared_preferences): resolved `2.5.6`, published by `flutter.dev`; it stores simple non-secret values on Android, iOS, Linux, macOS, web and Windows, and the async API is used here because preferences are not critical secret storage.
+- [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage): resolved `10.3.4`, published by `steenbakker.dev`; it stores sensitive values using platform secure storage on Android, iOS, Linux, macOS, web and Windows, with native configuration and a platform-specific encryption implementation.
+- [`path_provider`](https://pub.dev/packages/path_provider): resolved `2.1.6`, published by `flutter.dev`; it locates persistent application directories on Android, iOS, Linux, macOS and Windows, including documents used for cache and profile images.
+- [`image_picker`](https://pub.dev/packages/image_picker): resolved `1.2.4`, published by `flutter.dev`; it selects a camera or gallery image on Android, iOS, Linux, macOS, web and Windows, with platform support details varying for camera and editing.
+- [`permission_handler`](https://pub.dev/packages/permission_handler): resolved `12.0.3`, published by `baseflow.com`; it requests runtime permissions on Android, iOS, web and Windows, and requires matching native declarations for permissions used.
+- [`url_launcher`](https://pub.dev/packages/url_launcher): resolved `6.3.3`, published by `flutter.dev`; it launches URLs and supported schemes on Android, iOS, Linux, macOS, web and Windows, and callers must handle a false result.
+- [`package_info_plus`](https://pub.dev/packages/package_info_plus): resolved `8.3.1`, published by `fluttercommunity.dev`; it reads installed application version metadata on Android, iOS, Linux, macOS, web and Windows, with platform build metadata supplied by the native project.
+- [`flutter_lints`](https://pub.dev/packages/flutter_lints): resolved `6.0.0`, published by `flutter.dev`; it provides recommended Dart and Flutter analyzer rules and depends on the Dart `lints` rule set.
+- [`flutter_test`](https://api.flutter.dev/flutter/flutter_test/flutter_test-library.html): Flutter SDK test framework (no separate pub.dev version is resolved); it supplies unit and widget testing for Flutter targets.
