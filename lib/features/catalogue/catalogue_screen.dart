@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/widgets/list_states.dart';
 import '../../core/navigation/app_routes.dart';
+import 'catalogue_book.dart';
 import 'catalogue_notifier.dart';
 
 class CatalogueScreen extends StatefulWidget {
@@ -72,49 +73,51 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         onAction: () => context.read<CatalogueNotifier>().load(''),
       );
     }
-    return Column(
-      children: [
-        if (model.stale)
-          MaterialBanner(
-            content: const Text('Offline: showing saved catalogue results.'),
-            actions: [
-              TextButton(
-                onPressed: () => context.read<CatalogueNotifier>().load(),
-                child: const Text('Retry'),
-              ),
-            ],
+    return DataState(
+      child: Column(
+        children: [
+          if (model.stale)
+            MaterialBanner(
+              content: const Text('Offline: showing saved catalogue results.'),
+              actions: [
+                TextButton(
+                  onPressed: () => context.read<CatalogueNotifier>().load(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final grid = box.maxWidth >= 600;
+                return grid
+                    ? GridView.builder(
+                        padding: const EdgeInsets.all(12),
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 270,
+                              mainAxisExtent: 100,
+                              crossAxisSpacing: 8,
+                              mainAxisSpacing: 8,
+                            ),
+                        itemCount: model.items.length,
+                        itemBuilder: (context, i) =>
+                            _tile(context, model.items[i]),
+                      )
+                    : ListView.builder(
+                        itemCount: model.items.length,
+                        itemBuilder: (context, i) =>
+                            _tile(context, model.items[i]),
+                      );
+              },
+            ),
           ),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final grid = box.maxWidth >= 600;
-              return grid
-                  ? GridView.builder(
-                      padding: const EdgeInsets.all(12),
-                      gridDelegate:
-                          const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 270,
-                            mainAxisExtent: 100,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
-                          ),
-                      itemCount: model.items.length,
-                      itemBuilder: (context, i) =>
-                          _tile(context, model.items[i]),
-                    )
-                  : ListView.builder(
-                      itemCount: model.items.length,
-                      itemBuilder: (context, i) =>
-                          _tile(context, model.items[i]),
-                    );
-            },
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
-  Widget _tile(BuildContext context, dynamic book) => Card(
+  Widget _tile(BuildContext context, CatalogueBook book) => Card(
     child: ListTile(
       title: Text(book.title, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: Text('${book.author.name} · ${book.year ?? 'Year unknown'}'),

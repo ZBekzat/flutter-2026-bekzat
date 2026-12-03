@@ -74,69 +74,73 @@ class CollectionScreen extends StatelessWidget {
         ],
       );
     }
-    return Column(
-      children: [
-        _FilterChoices(value: filter),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: () => context.read<CollectionNotifier>().load(),
-            child: ListView.builder(
-              itemCount: visibleItems.length,
-              itemBuilder: (context, index) {
-                final item = visibleItems[index];
-                return Dismissible(
-                  key: ValueKey(item.id),
-                  direction: DismissDirection.endToStart,
-                  confirmDismiss: (_) => showDialog<bool>(
-                    context: context,
-                    builder: (dialogContext) => AlertDialog(
-                      title: const Text('Delete this book?'),
-                      content: Text(item.title),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(dialogContext, false),
-                          child: const Text('Cancel'),
-                        ),
-                        FilledButton(
-                          onPressed: () => Navigator.pop(dialogContext, true),
-                          child: const Text('Delete'),
-                        ),
-                      ],
+    return DataState(
+      child: Column(
+        children: [
+          _FilterChoices(value: filter),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () => context.read<CollectionNotifier>().load(),
+              child: ListView.builder(
+                itemCount: visibleItems.length,
+                itemBuilder: (context, index) {
+                  final item = visibleItems[index];
+                  return Dismissible(
+                    key: ValueKey(item.id),
+                    direction: DismissDirection.endToStart,
+                    confirmDismiss: (_) => showDialog<bool>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: const Text('Delete this book?'),
+                        content: Text(item.title),
+                        actions: [
+                          TextButton(
+                            onPressed: () =>
+                                Navigator.pop(dialogContext, false),
+                            child: const Text('Cancel'),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(dialogContext, true),
+                            child: const Text('Delete'),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  onDismissed: (_) =>
-                      context.read<CollectionNotifier>().remove(item.id ?? ''),
-                  background: Container(
-                    color: Colors.red,
-                    alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.all(20),
-                    child: const Icon(Icons.delete, color: Colors.white),
-                  ),
-                  child: ListTile(
-                    title: Text(item.title),
-                    subtitle: Text(
-                      '${item.author} · ${item.status} · ${(item.progress * 100).round()}%',
+                    onDismissed: (_) => context
+                        .read<CollectionNotifier>()
+                        .remove(item.id ?? ''),
+                    background: Container(
+                      color: Colors.red,
+                      alignment: Alignment.centerRight,
+                      padding: const EdgeInsets.all(20),
+                      child: const Icon(Icons.delete, color: Colors.white),
                     ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.edit),
-                      onPressed: () async {
-                        final saved = await Navigator.pushNamed(
-                          context,
-                          AppRoutes.form,
-                          arguments: item,
-                        );
-                        if (saved != null && context.mounted) {
-                          await context.read<CollectionNotifier>().load();
-                        }
-                      },
+                    child: ListTile(
+                      title: Text(item.title),
+                      subtitle: Text(
+                        '${item.author} · ${item.status} · ${(item.progress * 100).round()}%',
+                      ),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.edit),
+                        onPressed: () async {
+                          final saved = await Navigator.pushNamed(
+                            context,
+                            AppRoutes.form,
+                            arguments: item,
+                          );
+                          if (saved != null && context.mounted) {
+                            await context.read<CollectionNotifier>().load();
+                          }
+                        },
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

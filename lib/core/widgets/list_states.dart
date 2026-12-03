@@ -57,3 +57,11 @@ class EmptyState extends StatelessWidget {
     ),
   );
 }
+
+class DataState extends StatelessWidget {
+  const DataState({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}

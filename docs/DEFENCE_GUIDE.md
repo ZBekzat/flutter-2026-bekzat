@@ -94,12 +94,12 @@ These line references were read from the final Dart files after formatting. Re-r
 | `lib/features/collection/item_form_screen.dart:180,188`, form validators | Проверяют страницы и рейтинг перед сохранением. | Validate page counts and rating before save. |
 | `lib/features/collection/item_form_screen.dart:217`, `_save()` | Проверяет форму, сохраняет элемент через notifier и возвращает ответ. | Validates, saves through the notifier and returns the saved item. |
 | `lib/features/settings/settings_screen.dart:68`, `_choosePhoto()` | Запрашивает разрешение, выбирает и сохраняет фото в постоянный каталог. | Requests permission, selects an image and copies it to persistent storage. |
-| `lib/features/collection/collection_screen.dart:144`, `CollectionCountBadge.build()` | Подписывается только на количество элементов для бейджа. | Selects only the item count for the badge. |
+| `lib/features/collection/collection_screen.dart:148`, `CollectionCountBadge.build()` | Подписывается только на количество элементов для бейджа. | Selects only the item count for the badge. |
 | `lib/features/auth/auth_notifier.dart:17`, `signIn()` | Получает токен из репозитория и сохраняет его в secure storage. | Gets a token from the repository and stores it securely. |
 | `lib/features/auth/auth_repository.dart:13`, HTTP `signIn()` | Отправляет форму входа и извлекает access token ответа. | Sends login fields and extracts the access token. |
 | `lib/features/settings/settings_notifier.dart:9,15`, settings setters | Сохраняет тему и фильтр в preferences. | Persists theme and filter in preferences. |
 | `lib/features/profile/profile_notifier.dart:9`, `setPhoto()` | Сохраняет путь фото в preferences. | Persists the profile image path in preferences. |
-| `lib/features/catalogue/catalogue_screen.dart:23,60`, screen and `_body()` | Отправляет поисковый запрос и отображает состояния списка. | Submits catalogue search and renders list states. |
-| `lib/features/collection/collection_screen.dart:12,39`, screen and `_body()` | Применяет выбранный фильтр и показывает CRUD-список. | Applies the selected filter and shows the shelf list. |
+| `lib/features/catalogue/catalogue_screen.dart:24,61`, screen and `_body()` | Отправляет поисковый запрос и отображает состояния списка. | Submits catalogue search and renders list states. |
+| `lib/features/collection/collection_screen.dart:13,39`, screen and `_body()` | Применяет выбранный фильтр и показывает CRUD-список. | Applies the selected filter and shows the shelf list. |
 | `lib/features/app.dart:19`, `ReadingTrackerApp.build()` | Выбирает Login или главный экран по наличию токена. | Selects Login or the main screen from token state. |
 | `lib/features/about/about_screen.dart:11`, `AboutScreen.build()` | Показывает сведения о сборке и лицензии. | Shows build details and licences. |
