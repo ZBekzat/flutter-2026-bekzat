@@ -87,18 +87,15 @@ All boxes remain unchecked because this environment has not produced proof for t
 
 ## GitHub Releases and submission
 
-Create release notes from `CHANGELOG.md` only after matching builds exist. Submission commands after reviewing the changes:
+Create release notes from `CHANGELOG.md` only after matching builds exist. The current implementation is committed locally as `cb6b608` on `feature/reading-tracker-lab2`; it has not been pushed. After partner details and review are complete, the submission commands are:
 
 ```powershell
-git switch -c feature/reading-tracker-lab2
-git add lib test docs env TEAM.md CHANGELOG.md README.md pubspec.yaml pubspec.lock android ios tool
-git diff --cached --check
-git diff --cached --stat
-git commit -m "Build reading tracker REST API client"
+git status --short
+git show --stat --oneline HEAD
 git push -u origin feature/reading-tracker-lab2
 ```
 
-Open a PR and request partner review; these commands do not publish a release. Existing untracked practice folders are not included in the staging command.
+Open a PR and request partner review before merging. These commands do not publish a release. Existing untracked practice folders are not included in the Lab 2 commit.
 
 ## Decisions
 
