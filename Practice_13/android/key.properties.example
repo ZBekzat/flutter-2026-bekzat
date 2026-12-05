@@ -1,0 +1,4 @@
+storePassword=ENTER_YOUR_PASSWORD
+keyPassword=ENTER_YOUR_PASSWORD
+keyAlias=upload
+storeFile=C:/Users/bekzat/secure-keys/upload-keystore.jks
