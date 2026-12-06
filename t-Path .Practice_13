@@ -1,0 +1,8 @@
+[33m88cd527[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/reading-tracker-lab2[m[33m)[m record final Practice 13 checks and repository wiring
+[33m06a2587[m make offline retry test deterministic
+[33m5411ba2[m split users repository and API exceptions
+[33m1e0ce7f[m implement Practice 13 feature-first users app
+[33md7ed975[m Use shared list data-state widget
+[33m5955976[m Document Lab 2 submission branch
+[33mcb6b608[m Build reading tracker REST API client
+[33m15663d2[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Add Practice 09 Flutter provider assignment
