@@ -18,17 +18,44 @@ class UsersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final model = context.watch<UsersModel>();
     final city = context.watch<SettingsModel>().city;
-    final visible = model.items.where((user) => city == null || user.city == city).toList();
-    return Scaffold(appBar: AppBar(title: const UsersHeader()), body: Column(children: [
-      UserFilterRow(cities: model.items.map((user) => user.city).toSet().toList()..sort()),
-      if (model.fromCache) OfflineBanner(onRetry: () => unawaited(model.load())),
-      if (model.error != null) Expanded(child: UsersErrorView(message: _errorMessage(model.error!), onRetry: () => unawaited(model.load())))
-      else if (model.loading && model.items.isEmpty) const Expanded(child: Center(child: CircularProgressIndicator()))
-      else if (visible.isEmpty) const Expanded(child: EmptyUsersView())
-      else Expanded(child: RefreshIndicator(onRefresh: model.load, child: ListView.builder(
-        itemCount: visible.length, itemBuilder: (context, index) => _tile(context, visible[index]),
-      ))),
-    ]));
+    final visible = model.items
+        .where((user) => city == null || user.city == city)
+        .toList();
+    return Scaffold(
+      appBar: AppBar(title: const UsersHeader()),
+      body: Column(
+        children: [
+          UserFilterRow(
+            cities: model.items.map((user) => user.city).toSet().toList()
+              ..sort(),
+          ),
+          if (model.fromCache)
+            OfflineBanner(onRetry: () => unawaited(model.load())),
+          if (model.error != null)
+            Expanded(
+              child: UsersErrorView(
+                message: _errorMessage(model.error!),
+                onRetry: () => unawaited(model.load()),
+              ),
+            )
+          else if (model.loading && model.items.isEmpty)
+            const Expanded(child: Center(child: CircularProgressIndicator()))
+          else if (visible.isEmpty)
+            const Expanded(child: EmptyUsersView())
+          else
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: model.load,
+                child: ListView.builder(
+                  itemCount: visible.length,
+                  itemBuilder: (context, index) =>
+                      _tile(context, visible[index]),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   String _errorMessage(Object error) => error is NoConnectionException
@@ -37,8 +64,14 @@ class UsersScreen extends StatelessWidget {
 
   Widget _tile(BuildContext context, User user) => ListTile(
     leading: CircleAvatar(child: Text(user.name.isEmpty ? '?' : user.name[0])),
-    title: Text(user.name), subtitle: Text('${user.email} · ${user.city}'),
-    trailing: const Icon(Icons.chevron_right), onTap: () => unawaited(Navigator.push<void>(context,
-      MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user: user)))),
+    title: Text(user.name),
+    subtitle: Text('${user.email} · ${user.city}'),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () => unawaited(
+      Navigator.push<void>(
+        context,
+        MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user: user)),
+      ),
+    ),
   );
 }

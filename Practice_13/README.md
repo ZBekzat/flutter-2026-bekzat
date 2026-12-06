@@ -24,7 +24,7 @@ tool/check_layers.sh    dependency direction check
 
 `UserRepository` separates the users feature from its data source. `HttpUserRepository` uses the API client and optional disk cache; `FakeUserRepository` returns two Dart-defined users and supports configurable failure and delay.
 
-`main.dart` is the composition root. It constructs the real `ApiClient`, one `HttpUserRepository`, and injects dependencies into `UsersModel`, `AuthModel`, and `SettingsModel` through providers. For offline demonstration, select the commented fake repository line in `main.dart`.
+`main.dart` is the composition root. It constructs the real `ApiClient`, one `HttpUserRepository`, and injects dependencies into `UsersModel`, `AuthModel`, and `SettingsModel` through providers. For offline demonstration, run `flutter run --dart-define=USE_FAKES=true`; this selects `DemoUserRepository` with two local users. The configurable fake in `test/fakes/` is used by tests.
 
 ## Widget extraction
 
@@ -50,11 +50,13 @@ bash tool/check_layers.sh
 
 ## Quality check results
 
-These are the actual results observed during implementation. The Dart formatter and test runner stalled before producing output. The final analyzer completed cleanly. The layer script completed with exit code 0 and printed no violations.
+Ten tests are authored: three parsing tests, two model tests, four repository tests, and one widget test. These are the actual check results observed during implementation. The test runner stalled before producing output, including when run against one test file; no green test count is claimed.
 
 ```text
-flutter analyze: No issues found! (ran in 1.8s)
-dart format .: did not complete; the Dart process stalled before output.
+flutter analyze: No issues found! (ran in 2.1s)
+dart format .: Formatted 37 files (0 changed) in 0.12 seconds on the final pass.
 flutter test: did not complete; the Flutter test process stalled before output, including a single-file run.
 tool/check_layers.sh: exit code 0; no output (executed with Git Bash).
 ```
+
+`flutter build windows --debug --no-pub` also stalled before output, so a built application artifact was not verified.

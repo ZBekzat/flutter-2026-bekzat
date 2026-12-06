@@ -24,30 +24,53 @@ Future<void> main() async {
   final savedHost = await prefs.getString('developerApiHost');
   final secureStore = SecureStore();
   final token = await secureStore.readToken();
-  final api = ApiClient(host: kDebugMode ? savedHost ?? Env.host : Env.host, store: secureStore);
+  final api = ApiClient(
+    host: kDebugMode ? savedHost ?? Env.host : Env.host,
+    store: secureStore,
+  );
   final UserRepository repo = Env.useFakes
       ? DemoUserRepository()
       : HttpUserRepository(api, cache: UsersCache());
   // final UserRepository repo = FakeUserRepository();
-  runApp(MultiProvider(providers: [
-    ChangeNotifierProvider(create: (_) => SettingsModel(prefs, dark: dark, city: city)),
-    Provider<ApiClient>.value(value: api),
-    ChangeNotifierProvider(create: (_) => AuthModel(secureStore, initialToken: token)),
-    ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
-  ], child: UsersApp(prefs: prefs, initialAvatarPath: avatarPath)));
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SettingsModel(prefs, dark: dark, city: city),
+        ),
+        Provider<ApiClient>.value(value: api),
+        ChangeNotifierProvider(
+          create: (_) => AuthModel(secureStore, initialToken: token),
+        ),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
+      ],
+      child: UsersApp(prefs: prefs, initialAvatarPath: avatarPath),
+    ),
+  );
 }
 
 class UsersApp extends StatelessWidget {
-  const UsersApp({super.key, required this.prefs, required this.initialAvatarPath});
+  const UsersApp({
+    super.key,
+    required this.prefs,
+    required this.initialAvatarPath,
+  });
   final SharedPreferencesAsync prefs;
   final String? initialAvatarPath;
 
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
-    return MaterialApp(title: 'Users', themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
+    return MaterialApp(
+      title: 'Users',
+      themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
-      darkTheme: ThemeData(colorSchemeSeed: Colors.teal, brightness: Brightness.dark, useMaterial3: true),
-      home: AppShell(prefs: prefs, initialAvatarPath: initialAvatarPath));
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+        useMaterial3: true,
+      ),
+      home: AppShell(prefs: prefs, initialAvatarPath: initialAvatarPath),
+    );
   }
 }

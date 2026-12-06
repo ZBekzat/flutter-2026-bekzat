@@ -9,8 +9,11 @@ import '../../core/env.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  String get _buildMode =>
-      kReleaseMode ? 'release' : kProfileMode ? 'profile' : 'debug';
+  String get _buildMode => kReleaseMode
+      ? 'release'
+      : kProfileMode
+      ? 'profile'
+      : 'debug';
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -29,8 +32,14 @@ class AboutScreen extends StatelessWidget {
               title: const Text('Version'),
               subtitle: Text('${info.version} (${info.buildNumber})'),
             ),
-            ListTile(title: const Text('Build mode'), subtitle: Text(_buildMode)),
-            ListTile(title: const Text('Environment'), subtitle: Text(Env.name)),
+            ListTile(
+              title: const Text('Build mode'),
+              subtitle: Text(_buildMode),
+            ),
+            ListTile(
+              title: const Text('Environment'),
+              subtitle: Text(Env.name),
+            ),
             ListTile(title: const Text('API host'), subtitle: Text(host)),
             ListTile(
               leading: const Icon(Icons.description_outlined),

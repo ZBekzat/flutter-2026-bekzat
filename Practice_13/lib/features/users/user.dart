@@ -25,11 +25,23 @@ class User {
     email: json['email'] as String? ?? '',
     phone: json['phone'] as String? ?? '',
     website: json['website'] as String? ?? '',
-    address: Address.fromJson(json['address'] as Map<String, dynamic>? ?? const {}),
+    address: Address.fromJson(
+      json['address'] as Map<String, dynamic>? ?? const {},
+    ),
   );
 
   Map<String, Object?> toJson() => {
-    'id': id, 'name': name, 'email': email, 'phone': phone, 'website': website,
-    'address': {'city': city, 'geo': {'lat': address.geo.lat.toString(), 'lng': address.geo.lng.toString()}},
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'website': website,
+    'address': {
+      'city': city,
+      'geo': {
+        'lat': address.geo.lat.toString(),
+        'lng': address.geo.lng.toString(),
+      },
+    },
   };
 }

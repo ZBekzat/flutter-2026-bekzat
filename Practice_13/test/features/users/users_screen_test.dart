@@ -12,10 +12,21 @@ void main() {
     final repository = FakeUserRepository(fail: true);
     final model = UsersModel(repository);
     await model.load();
-    await tester.pumpWidget(MultiProvider(providers: [
-      ChangeNotifierProvider.value(value: model),
-      ChangeNotifierProvider(create: (_) => SettingsModel(SharedPreferencesAsync(), dark: false, city: null)),
-    ], child: const MaterialApp(home: UsersScreen())));
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: model),
+          ChangeNotifierProvider(
+            create: (_) => SettingsModel(
+              SharedPreferencesAsync(),
+              dark: false,
+              city: null,
+            ),
+          ),
+        ],
+        child: const MaterialApp(home: UsersScreen()),
+      ),
+    );
     expect(find.textContaining('No connection'), findsOneWidget);
     repository.delay = const Duration(seconds: 1);
     await tester.tap(find.text('Retry'));

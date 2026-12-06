@@ -6,8 +6,10 @@ import 'user_repository.dart';
 import 'users_cache.dart';
 import 'users_result.dart';
 
-class HttpUserRepository implements UserRepository {
-  HttpUserRepository(this._api, {UsersCache? cache}) : _cache = cache;
+typedef HttpUserRepository = _HttpUsersRepository;
+
+class _HttpUsersRepository implements UserRepository {
+  _HttpUsersRepository(this._api, {UsersCache? cache}) : _cache = cache;
   final ApiClient _api;
   final UsersCache? _cache;
 
@@ -31,7 +33,8 @@ class HttpUserRepository implements UserRepository {
   }
 
   @override
-  Future<User> getById(int id) async => (await getAll()).items.firstWhere((u) => u.id == id);
+  Future<User> getById(int id) async =>
+      (await getAll()).items.firstWhere((u) => u.id == id);
   @override
   Future<User> create(User draft) async => draft;
 }
