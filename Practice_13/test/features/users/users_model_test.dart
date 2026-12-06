@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:users_app/core/api/api_exception.dart';
+import 'package:users_app/core/api/no_connection_exception.dart';
 import 'package:users_app/features/users/users_model.dart';
 import '../../fakes/fake_user_repository.dart';
 

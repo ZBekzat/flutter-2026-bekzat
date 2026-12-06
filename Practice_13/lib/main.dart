@@ -10,6 +10,7 @@ import 'features/auth/app_shell.dart';
 import 'features/auth/auth_model.dart';
 import 'features/settings/settings_model.dart';
 import 'features/users/user_repository.dart';
+import 'features/users/http_user_repository.dart';
 import 'features/users/demo_user_repository.dart';
 import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';

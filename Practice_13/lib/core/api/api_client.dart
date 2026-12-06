@@ -6,6 +6,10 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'api_exception.dart';
+import 'bad_response_exception.dart';
+import 'no_connection_exception.dart';
+import 'not_found_exception.dart';
+import 'server_exception.dart';
 import '../storage/secure_store.dart';
 
 class ApiClient {

@@ -1,8 +1,9 @@
-import 'package:users_app/core/api/api_exception.dart';
+import 'package:users_app/core/api/no_connection_exception.dart';
 import 'package:users_app/features/users/address.dart';
 import 'package:users_app/features/users/geo.dart';
 import 'package:users_app/features/users/user.dart';
 import 'package:users_app/features/users/user_repository.dart';
+import 'package:users_app/features/users/users_result.dart';
 
 class FakeUserRepository implements UserRepository {
   FakeUserRepository({this.fail = false, this.delay = Duration.zero});

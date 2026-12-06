@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:users_app/core/api/api_client.dart';
-import 'package:users_app/core/api/api_exception.dart';
-import 'package:users_app/features/users/user_repository.dart';
+import 'package:users_app/core/api/bad_response_exception.dart';
+import 'package:users_app/core/api/no_connection_exception.dart';
+import 'package:users_app/core/api/not_found_exception.dart';
+import 'package:users_app/core/api/server_exception.dart';
+import 'package:users_app/features/users/http_user_repository.dart';
 
 void main() {
   group('HttpUserRepository', () {

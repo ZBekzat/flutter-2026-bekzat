@@ -1,5 +1,6 @@
 import 'user.dart';
 import 'user_repository.dart';
+import 'users_result.dart';
 import 'address.dart';
 import 'geo.dart';
 

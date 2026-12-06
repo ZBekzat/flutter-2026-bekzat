@@ -50,11 +50,11 @@ bash tool/check_layers.sh
 
 ## Quality check results
 
-These are the actual results observed during implementation. Formatting and the complete test suite could not be confirmed because the Dart process stalled before producing output. The initial analyzer run reported only stale test imports, which were corrected afterward; the final analyzer run did not complete.
+These are the actual results observed during implementation. The Dart formatter and test runner stalled before producing output. The final analyzer completed cleanly. The layer script completed with exit code 0 and printed no violations.
 
 ```text
-flutter analyze (initial): 6 issues (1 undefined fake test import; 5 relative test imports). Imports subsequently corrected. Final run: stalled/no output.
-dart format .: stalled/no output.
-flutter test: not confirmed; combined command stalled/no output.
-tool/check_layers.sh: not yet executed in Bash on this Windows host.
+flutter analyze: No issues found! (ran in 1.8s)
+dart format .: did not complete; the Dart process stalled before output.
+flutter test: did not complete; the Flutter test process stalled before output, including a single-file run.
+tool/check_layers.sh: exit code 0; no output (executed with Git Bash).
 ```

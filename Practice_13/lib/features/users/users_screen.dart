@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/api/api_exception.dart';
+import '../../core/api/no_connection_exception.dart';
 import '../settings/settings_model.dart';
 import 'user.dart';
 import 'users_model.dart';
